@@ -1,0 +1,6 @@
+arm: prune8_158
+head_init_mult: 0.1437702916582126
+lr: 0.007165507356282099
+median_val_acc: 80.63
+val_acc: 84.88
+weight_decay: 0.000536485938695287

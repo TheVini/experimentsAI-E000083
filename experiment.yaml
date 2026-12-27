@@ -1,0 +1,175 @@
+id: E000083
+title: Ternary weights or magnitude pruning at equal total bits? A small CIFAR-10 CNN at 1.585 and 3 bits per original weight,
+  with the index cost counted
+slug: pruning-vs-ternary-equal-bits
+status: concluded
+derived_from: E000007
+techniques:
+- iterative magnitude pruning
+- absmean ternary weights (BitNet b1.58)
+- equal-bit-budget comparison
+- entropy-coded sparse index
+- independent tuning draws per arm
+- Welch test against a margin with Holm
+references:
+- title: 'Pruning vs Quantization: Which is Better? (arXiv:2307.02973), found in the 2026-12-26 search'
+  url: https://arxiv.org/abs/2307.02973
+  reason: compares the two at equal settings and finds pruning better only at very high compression, but assumes no overhead
+    for storing the sparsity mask; large models
+- title: 'Interspace Pruning: Using Adaptive Filter Representations to Improve Training of Sparse CNNs (arXiv:2203.07808),
+    found in the 2026-12-26 search'
+  url: https://arxiv.org/abs/2203.07808
+  reason: gives a bit-count model for sparse storage that includes the index cost of each non-zero weight; VGG16 on CIFAR-10
+- title: Neural Network Compression using Binarization and Few Full-Precision Weights (arXiv:2306.08960), found in the 2026-12-26
+    search
+  url: https://arxiv.org/abs/2306.08960
+  reason: compares binarization with a few full-precision weights against pruning on ResNet-20 and ResNet-56 on CIFAR-10 in
+    memory against accuracy
+- title: Trained Ternary Quantization (arXiv:1612.01064), found in the 2026-12-26 search
+  url: https://arxiv.org/abs/1612.01064
+  reason: ternary CIFAR-10 ResNets; compares against ternary baselines, not against pruning at matched size
+- title: E000007 (this repository)
+  url: https://github.com/TheVini/experimentsAI-E000007
+  reason: 'parent: the CIFAR-10 CNN, the absmean ternary arm and the training schedule'
+fields:
+- image classification
+- model compression
+hypothesis:
+  h1: 'At equal total bits per original weight, with the cost of the position index counted (entropy-coded, the form most
+    favourable to pruning), the ternary (absmean) version of the small CNN of E000007 beats the same CNN pruned by iterative
+    magnitude pruning with 8-bit kept weights by more than 0.5 pp of CIFAR-10 test accuracy, at both budgets of 1.585 bits
+    (= log2 3, the width-1 ternary network) and 3.0 bits per original weight (ternary network 1.376x wider): one-sided Welch
+    test of tern minus prune8 against 0.5 pp on 10 final seeds, Holm over the two budgets, both shown.'
+  h0: At least one of the two differences is not shown to exceed 0.5 pp.
+  preregistered_on: '2026-12-26'
+  preregistered_commit: 7d37d572
+authors:
+- family-names: Gomes de Barros
+  given-names: Vinicius
+  orcid: https://orcid.org/0009-0008-5124-9603
+version: 1.0.0
+license:
+  code: MIT
+  text: CC-BY-4.0
+keywords:
+- magnitude pruning
+- ternary weights
+- equal bits
+- index cost
+pros:
+- 'Pre-registered equal-bit comparison with the index cost counted in the form most favourable to pruning (entropy-coded positions,
+  kept weights assumed lossless at 8 or 16 bits), equal tuning per arm (12 independent trials of 3 tuning seeds), 10 final
+  seeds, a 0.5 pp margin and Holm over two budgets: ternary ahead by 1.33 and 1.45 pp, p <= 3e-7'
+- 'Realized bit counts are reported in two index forms (entropy-coded and 1-bit bitmask), and the 16-bit pruning arms and
+  the dense reference make the size of each effect readable: the choice of kept-weight precision alone moves the pruned network
+  by 0.7 to 1.5 pp'
+- Gives the first number of this repository for ternary weights against pruning at the same stored size on the CNN of E000007,
+  with the same schedule length, steps and augmentation for every arm
+cons:
+- 'One small CNN (about 0.36M parameters), one dataset (CIFAR-10), 30 epochs, one pruning method (layer-wise iterative magnitude
+  pruning with uniform per-layer fractions) and kept weights at 8 or 16 bits: pruning combined with lower-bit quantization
+  of the kept weights, structured pruning, per-layer sparsity allocation and longer fine-tuning were not tested and could
+  narrow the gap'
+- 'The comparison to the dense network and the wider ternary network is not compute-matched (the 1.376-times-wider ternary
+  network takes about 1.8 times the time per run); the confirmatory contrasts are at equal steps, not at equal wall-clock
+  time or memory bandwidth, and no real packed or sparse kernel was measured: sizes are analytic bit counts'
+- The tuning used a 15-epoch proxy for the 30-epoch final runs and the pruning schedule scales with the epochs, so the pruned
+  arms were tuned under a compressed schedule; the large gap in median tuning trials (pruned networks much less robust) suggests
+  that more trials could help them more than the ternary arms
+potential_benefits: 'A practical hint for compressing small CNNs to about 1.6 to 3 bits per weight: ternary training from
+  scratch gave 1.3 to 1.5 pp more CIFAR-10 accuracy than magnitude pruning with 8-bit kept weights at the same analytic size,
+  even when the sparse index is assumed to be ideally entropy-coded'
+conclusion: 'H1 is supported: at equal total bits per original weight, with the cost of the position index counted in the
+  form most favourable to pruning, the absmean-ternary CNN beats the same CNN pruned by iterative magnitude pruning with 8-bit
+  kept weights at both budgets: by 1.33 pp [1.12, 1.55] at 1.585 bits (88.60% against 87.26%; one-sided p = 3.0e-7 against
+  the 0.5 pp margin, Holm p = 3.0e-7) and by 1.45 pp [1.25, 1.65] at 3.0 bits (89.80% for the 1.376-times-wider ternary network
+  against 88.34%; Holm p = 8.5e-9). Pruning with 16-bit kept weights is worse still (85.81% and 87.66%; ternary ahead by 2.79
+  and 2.13 pp), because fewer weights survive (kept fractions 0.075 and 0.150 against 0.129 and 0.270 for 8 bits), and under
+  the plain 1-bit-bitmask index the pruned networks need 2.03 to 3.39 bits per original weight, above the budget, which would
+  widen the gap. Exploratory: at 3.0 bits the wider ternary network is 0.46 pp [0.28, 0.64] above the dense 16-bit network
+  of width 1 (89.80% against 89.34%), at about 1.8 times its training time (125 s against 68 s per run), so that comparison
+  is not compute-matched; the width-1 ternary network is 0.74 pp below the dense one at 1.585 bits; the pruned networks were
+  also much more sensitive to the hyperparameters (median tuning trial 80.6% and 81.8% against 84.7% and 85.9% for the ternary
+  arms). The expectation written before the run (the first test shown, the second about as likely as not) was too cautious
+  on the second: pruning did not win at the higher budget. No run diverged (70 final runs). Limits: the pruned networks keep
+  their weights at 8 or 16 bits, so pruning combined with 4-bit or 2-bit weights was not tested and could close part of the
+  gap.'
+abstract: Pruning and quantization are both used to shrink networks, but the comparison is rarely made at the same stored
+  size with the cost of the sparse index included. We compared an absmean-ternary CNN with iterative magnitude pruning at
+  1.585 and 3.0 bits per original weight on CIFAR-10, with the index cost counted in the form most favourable to pruning (entropy-coded
+  positions) and kept weights stored at 8 or 16 bits, each arm tuned with 12 independent trials of 3 seeds and evaluated on
+  10 final seeds. The ternary network was better than 8-bit pruning by 1.33 pp [1.12, 1.55] at 1.585 bits and by 1.45 pp [1.25,
+  1.65] at 3.0 bits (Holm p <= 3e-7 against a 0.5 pp margin), and by 2.1 to 2.8 pp than 16-bit pruning. Scope is one small
+  CNN, one dataset, one pruning method and no combination of pruning with low-bit kept weights.
+concluded_on: '2026-12-26'
+findings:
+- id: F-195
+  kind: positive
+  statement: At equal total bits per original weight with the index cost counted (entropy-coded, most favourable to pruning),
+    the absmean-ternary CIFAR-10 CNN beats iterative magnitude pruning with 8-bit kept weights by 1.33 pp [1.12, 1.55] at
+    1.585 bits (88.60% against 87.26%) and by 1.45 pp [1.25, 1.65] at 3.0 bits (89.80% for the 1.376-times-wider ternary network
+    against 88.34%); both above the 0.5 pp margin (Holm p <= 3e-7, 10 seeds, 12 independent tuning trials per arm); 16-bit
+    pruning is worse still (ternary ahead by 2.79 and 2.13 pp).
+- id: F-196
+  kind: positive
+  statement: 'Exploratory: at 3.0 bits the wider ternary CNN is 0.46 pp [0.28, 0.64] above the dense 16-bit CNN of width 1
+    (89.80% against 89.34%) but at about 1.8 times the training time (125 s against 68 s per run, not compute-matched), the
+    width-1 ternary CNN is 0.74 pp below it at 1.585 bits, and the pruned CNNs are less robust to the hyperparameters (median
+    tuning trial 80.6 and 81.8% against 84.7 and 85.9% for the ternary arms).'
+ers:
+  conclusion:
+    date: '2026-12-26'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found a large-model study of pruning against quantization that assumes
+        no cost for the sparsity mask, a bit-count treatment of sparse storage for CIFAR-10 CNNs, and a binarization-with-few-full-precision-weights
+        paper, but no equal-bit comparison of ternary training against iterative magnitude pruning with the index cost counted
+        on a small CNN: a known comparison type in a combination the searches did not find.'
+      E: The confirmatory contrasts are confirmed at both budgets (1.33 and 1.45 pp over a 0.5 pp margin, Holm p <= 3e-7)
+        with 10 seeds, equal tuning and equal steps, and pruning was given the favourable accounting; the evidence is limited
+        to one small CNN, one dataset (anchor 5 needs 2+ datasets), one pruning method and kept weights at 8 or 16 bits only,
+        and the tuning proxy is compressed for the pruned arms.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 7d37d572); one-command script; CIFAR-10
+        downloads from the standard source; 03:54:05 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small CNN with analytic bit counts and no packed or sparse kernel; no application.'
+      A: A narrow practical hint for compressing a small CIFAR-10 CNN to 1.6 to 3 bits per weight (ternary from scratch rather
+        than magnitude pruning), with analytic sizes only and no hardware measurement, one network and one dataset, so it
+        is a hint for a design, not a validated rule.
+      C: Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023 on
+        this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field.
+    search_queries:
+    - pruning versus quantization at equal memory budget small CNN CIFAR-10 sparse index overhead bits per weight comparison
+    - ternary weight network versus iterative magnitude pruning same compressed size accuracy comparison
+  last_commit:
+    date: '2026-12-26'
+    N: 2.5
+    E: 3.0
+    R: 3.0
+    trl: 3
+    A: 1.0
+    C: 2.5
+    justification:
+      N: 'The two 2026-12-26 searches (snippet-level) found a large-model study of pruning against quantization that assumes
+        no cost for the sparsity mask, a bit-count treatment of sparse storage for CIFAR-10 CNNs, and a binarization-with-few-full-precision-weights
+        paper, but no equal-bit comparison of ternary training against iterative magnitude pruning with the index cost counted
+        on a small CNN: a known comparison type in a combination the searches did not find.'
+      E: The confirmatory contrasts are confirmed at both budgets (1.33 and 1.45 pp over a 0.5 pp margin, Holm p <= 3e-7)
+        with 10 seeds, equal tuning and equal steps, and pruning was given the favourable accounting; the evidence is limited
+        to one small CNN, one dataset (anchor 5 needs 2+ datasets), one pruning method and kept weights at 8 or 16 bits only,
+        and the tuning proxy is compressed for the pruned arms.
+      R: Pinned uv.lock, committed code, plan pushed before the first run (commit 7d37d572); one-command script; CIFAR-10
+        downloads from the standard source; 03:54:05 of summed run time; no clean-clone run and no third-party reproduction.
+      T: 'TRL 3: laboratory experiment on a small CNN with analytic bit counts and no packed or sparse kernel; no application.'
+      A: A narrow practical hint for compressing a small CIFAR-10 CNN to 1.6 to 3 bits per weight (ternary from scratch rather
+        than magnitude pruning), with analytic sizes only and no hardware measurement, one network and one dataset, so it
+        is a hint for a design, not a validated rule.
+      C: Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023 on
+        this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field.
+    search_queries:
+    - pruning versus quantization at equal memory budget small CNN CIFAR-10 sparse index overhead bits per weight comparison
+    - ternary weight network versus iterative magnitude pruning same compressed size accuracy comparison

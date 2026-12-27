@@ -1,0 +1,16 @@
+[project]
+name = "e083-pruning-vs-ternary-equal-bits"
+version = "0.1.0"
+description = "ExperimentsAI E000083: magnitude pruning against ternary weights at equal total bits in a small CNN"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "torch",
+    "torchvision",
+    "numpy",
+    "scipy",
+    "pyyaml",
+    "matplotlib",
+]
+
+[tool.uv]
+package = false

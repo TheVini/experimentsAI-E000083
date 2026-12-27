@@ -1,0 +1,18 @@
+{
+ "arm": "tern158",
+ "seed": 0,
+ "cfg": {
+  "lr": 0.009362883384301851,
+  "weight_decay": 0.0034408260845437315,
+  "head_init_mult": 0.24268428993641464
+ },
+ "acc": 88.44,
+ "train_seconds": 68.74683786698733,
+ "diverged": false,
+ "final_loss": 0.17001548409461975,
+ "prunable": 356352,
+ "kept": 356352,
+ "other_params": 6602,
+ "bits_per_original_weight_entropy": 1.584962500721156,
+ "bits_per_original_weight_bitmask": 1.584962500721156
+}

@@ -1,0 +1,18 @@
+{
+ "arm": "prune8_300",
+ "seed": 5,
+ "cfg": {
+  "lr": 0.006079885273412565,
+  "weight_decay": 1.9103031927873e-05,
+  "head_init_mult": 0.5897226501790055
+ },
+ "acc": 88.27,
+ "train_seconds": 67.46937806601636,
+ "diverged": false,
+ "final_loss": 0.16680967807769775,
+ "prunable": 356352,
+ "kept": 96160,
+ "other_params": 6602,
+ "bits_per_original_weight_entropy": 3.00000728490416,
+ "bits_per_original_weight_bitmask": 3.158764367816092
+}

@@ -1,0 +1,18 @@
+{
+ "arm": "dense",
+ "seed": 8,
+ "cfg": {
+  "lr": 0.008186529165095784,
+  "weight_decay": 0.002224673414073477,
+  "head_init_mult": 0.8893017615252722
+ },
+ "acc": 89.45,
+ "train_seconds": 66.94316244500806,
+ "diverged": false,
+ "final_loss": 0.09262938797473907,
+ "prunable": 356352,
+ "kept": 356352,
+ "other_params": 6602,
+ "bits_per_original_weight_entropy": 16.0,
+ "bits_per_original_weight_bitmask": 16.0
+}

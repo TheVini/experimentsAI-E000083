@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this experiment, please cite it as below."
+title: "E000083: Ternary weights or magnitude pruning at equal total bits? A small CIFAR-10 CNN at 1.585 and 3 bits per original weight, with the index cost counted"
+type: dataset
+authors:
+  - family-names: "Gomes de Barros"
+    given-names: "Vinicius"
+    orcid: "https://orcid.org/0009-0008-5124-9603"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: CC-BY-4.0
+repository-code: "https://github.com/TheVini/experimentsAI-E000083"
+identifiers:
+  - type: url
+    value: "https://huggingface.co/spaces/Vigomba/experimentsAI"
+    description: "Hugging Face Space listing all published experiments"
+abstract: "Pruning and quantization are both used to shrink networks, but the comparison is rarely made at the same stored size with the cost of the sparse index included. We compared an absmean-ternary CNN with iterative magnitude pruning at 1.585 and 3.0 bits per original weight on CIFAR-10, with the index cost counted in the form most favourable to pruning (entropy-coded positions) and kept weights stored at 8 or 16 bits, each arm tuned with 12 independent trials of 3 seeds and evaluated on 10 final seeds. The ternary network was better than 8-bit pruning by 1.33 pp [1.12, 1.55] at 1.585 bits and by 1.45 pp [1.25, 1.65] at 3.0 bits (Holm p <= 3e-7 against a 0.5 pp margin), and by 2.1 to 2.8 pp than 16-bit pruning. Scope is one small CNN, one dataset, one pruning method and no combination of pruning with low-bit kept weights."
+keywords:
+  - "magnitude pruning"
+  - "ternary weights"
+  - "equal bits"
+  - "index cost"

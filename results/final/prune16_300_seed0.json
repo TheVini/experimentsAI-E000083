@@ -1,0 +1,18 @@
+{
+ "arm": "prune16_300",
+ "seed": 0,
+ "cfg": {
+  "lr": 0.008178254074438868,
+  "weight_decay": 0.0023001428599308997,
+  "head_init_mult": 0.4664483323212422
+ },
+ "acc": 87.81,
+ "train_seconds": 67.04390267000417,
+ "diverged": false,
+ "final_loss": 0.2028631567955017,
+ "prunable": 356352,
+ "kept": 53264,
+ "other_params": 6602,
+ "bits_per_original_weight_entropy": 3.000035845812414,
+ "bits_per_original_weight_bitmask": 3.391522988505747
+}
