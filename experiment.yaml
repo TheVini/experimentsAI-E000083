@@ -124,7 +124,7 @@ ers:
     R: 3.0
     trl: 3
     A: 1.0
-    C: 2.5
+    C: 2.0
     justification:
       N: 'The two 2026-12-26 searches (snippet-level) found a large-model study of pruning against quantization that assumes
         no cost for the sparsity mask, a bit-count treatment of sparse storage for CIFAR-10 CNNs, and a binarization-with-few-full-precision-weights
@@ -140,11 +140,15 @@ ers:
       A: A narrow practical hint for compressing a small CIFAR-10 CNN to 1.6 to 3 bits per weight (ternary from scratch rather
         than magnitude pruning), with analytic sizes only and no hardware measurement, one network and one dataset, so it
         is a hint for a design, not a validated rule.
-      C: Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023 on
-        this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field.
+      C: 'Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023
+        on this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field.
+        Re-scored on 2026-12-27 from 2.5 to 2.0: the searches returned papers from 2016, 2022 and 2023 and none from 2024
+        or later, which this score first called less recent activity than the field; against the rubric anchor (3 = active
+        topic) that is 2.0.'
     search_queries:
     - pruning versus quantization at equal memory budget small CNN CIFAR-10 sparse index overhead bits per weight comparison
     - ternary weight network versus iterative magnitude pruning same compressed size accuracy comparison
+    rescored_on: '2026-12-27'
   last_commit:
     date: '2026-12-26'
     N: 2.5
@@ -152,7 +156,7 @@ ers:
     R: 3.0
     trl: 3
     A: 1.0
-    C: 2.5
+    C: 2.0
     justification:
       N: 'The two 2026-12-26 searches (snippet-level) found a large-model study of pruning against quantization that assumes
         no cost for the sparsity mask, a bit-count treatment of sparse storage for CIFAR-10 CNNs, and a binarization-with-few-full-precision-weights
@@ -168,8 +172,12 @@ ers:
       A: A narrow practical hint for compressing a small CIFAR-10 CNN to 1.6 to 3 bits per weight (ternary from scratch rather
         than magnitude pruning), with analytic sizes only and no hardware measurement, one network and one dataset, so it
         is a hint for a design, not a validated rule.
-      C: Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023 on
-        this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field.
+      C: 'Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023
+        on this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field.
+        Re-scored on 2026-12-27 from 2.5 to 2.0: the searches returned papers from 2016, 2022 and 2023 and none from 2024
+        or later, which this score first called less recent activity than the field; against the rubric anchor (3 = active
+        topic) that is 2.0.'
     search_queries:
     - pruning versus quantization at equal memory budget small CNN CIFAR-10 sparse index overhead bits per weight comparison
     - ternary weight network versus iterative magnitude pruning same compressed size accuracy comparison
+    rescored_on: '2026-12-27'

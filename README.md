@@ -14,8 +14,8 @@ This repository is one experiment of the [experimentsAI](https://github.com/TheV
 | Conclusion | H1 is supported: at equal total bits per original weight, with the cost of the position index counted in the form most favourable to pruning, the absmean-ternary CNN beats the same CNN pruned by iterative magnitude pruning with 8-bit kept weights at both budgets: by 1.33 pp [1.12, 1.55] at 1.585 bits (88.60% against 87.26%; one-sided p = 3.0e-7 against the 0.5 pp margin, Holm p = 3.0e-7) and by 1.45 pp [1.25, 1.65] at 3.0 bits (89.80% for the 1.376-times-wider ternary network against 88.34%; Holm p = 8.5e-9). Pruning with 16-bit kept weights is worse still (85.81% and 87.66%; ternary ahead by 2.79 and 2.13 pp), because fewer weights survive (kept fractions 0.075 and 0.150 against 0.129 and 0.270 for 8 bits), and under the plain 1-bit-bitmask index the pruned networks need 2.03 to 3.39 bits per original weight, above the budget, which would widen the gap. Exploratory: at 3.0 bits the wider ternary network is 0.46 pp [0.28, 0.64] above the dense 16-bit network of width 1 (89.80% against 89.34%), at about 1.8 times its training time (125 s against 68 s per run), so that comparison is not compute-matched; the width-1 ternary network is 0.74 pp below the dense one at 1.585 bits; the pruned networks were also much more sensitive to the hyperparameters (median tuning trial 80.6% and 81.8% against 84.7% and 85.9% for the ternary arms). The expectation written before the run (the first test shown, the second about as likely as not) was too cautious on the second: pruning did not win at the higher budget. No run diverged (70 final runs). Limits: the pruned networks keep their weights at 8 or 16 bits, so pruning combined with 4-bit or 2-bit weights was not tested and could close part of the gap. |
 | Concluded on | 2026-12-26 |
 | Fields that may benefit | image classification, model compression |
-| Relevance at conclusion | 2.35 |
-| Relevance at last commit | 2.35 |
+| Relevance at conclusion | 2.30N 2.5 · E 3 · R 3 · T 1.25 · A 1 · C 2 |
+| Relevance at last commit | 2.30N 2.5 · E 3 · R 3 · T 1.25 · A 1 · C 2 |
 | DOI (Zenodo) | [10.5281/zenodo.25693950](https://doi.org/10.5281/zenodo.25693950) (all versions); v1.0.0: [10.5281/zenodo.25693951](https://doi.org/10.5281/zenodo.25693951) |
 | Hugging Face dataset | [Vigomba/experimentsAI-E000083](https://huggingface.co/datasets/Vigomba/experimentsAI-E000083) |
 <!-- END:index-row -->
@@ -24,7 +24,9 @@ Author: Vinicius Gomes de Barros ([ORCID 0009-0008-5124-9603](https://orcid.org/
 
 Browse all published experiments on the Hugging Face Space: [Vigomba/experimentsAI](https://huggingface.co/spaces/Vigomba/experimentsAI).
 
-Status: **concluded** · Concluded on: 2026-12-26 · ERS at conclusion: 2.35 · ERS at last commit: 2.35 · Total processing time: 03:54:05 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · New experiment (queue of 2026-12-25) · Plan pre-registered by the commit named in `experiment.yaml` (`hypothesis.preregistered_commit`), pushed to `origin/exp/E000083` before the first tuning run.
+> **ERS re-scored on 2026-12-27:** ERS at conclusion 2.35 to 2.30 (C 2.5 to 2.0). Results, code and data are unchanged; only the relevance score was revised after a review of identical score vectors (see section 5 and `experiment.yaml`, `rescored_on`). The six components (N novelty, E evidence, R reproducibility, T readiness, A applicability, C timeliness) are shown under each ERS in the tables.
+
+Status: **concluded** · Concluded on: 2026-12-26 · ERS at conclusion: 2.30 · ERS at last commit: 2.30 · Total processing time: 03:54:05 (sum of all run durations in `logs/runs.jsonl`, smoke tests included) · New experiment (queue of 2026-12-25) · Plan pre-registered by the commit named in `experiment.yaml` (`hypothesis.preregistered_commit`), pushed to `origin/exp/E000083` before the first tuning run.
 
 ## 1. Intention and hypothesis
 
@@ -135,7 +137,7 @@ Exploratory (uncorrected): other contrasts (pp, 95% CI)
 
 ## 5. Relevance score
 
-Both dates: 2026-12-26. Scored from scratch for this experiment against the rubric anchors, re-read before scoring (N: "known method on a new dataset" = 1 and "combination not found in a documented literature search" = 3; a known comparison type in a combination the searches did not find, scored 2.5; E: 10 seeds, equal tuning, large effects confirmed at both budgets with Holm p <= 3e-7 and a favourable accounting for the baseline, but one small CNN, one dataset (anchor 5 needs 2+ datasets) and one pruning method, scored 3.0; A: "gain only in a narrow toy setting" = 1 and "10% gain on a standard benchmark" = 3; a narrow hint for one small CNN with analytic sizes, scored 1.0; C: "active topic" = 3, but the searches returned papers from 2016, 2022 and 2023 on this question, scored 2.5). Hand computation: 0.25·2.5 + 0.25·3.0 + 0.15·3.0 + 0.10·1.25 + 0.15·1.0 + 0.10·2.5 = 0.625 + 0.750 + 0.450 + 0.125 + 0.150 + 0.250 = 2.350. ERS = **2.35** (N 2.5, E 3.0, R 3.0, T 1.25, A 1.0, C 2.5).
+Both dates: 2026-12-26. Scored from scratch for this experiment against the rubric anchors, re-read before scoring (N: "known method on a new dataset" = 1 and "combination not found in a documented literature search" = 3; a known comparison type in a combination the searches did not find, scored 2.5; E: 10 seeds, equal tuning, large effects confirmed at both budgets with Holm p <= 3e-7 and a favourable accounting for the baseline, but one small CNN, one dataset (anchor 5 needs 2+ datasets) and one pruning method, scored 3.0; A: "gain only in a narrow toy setting" = 1 and "10% gain on a standard benchmark" = 3; a narrow hint for one small CNN with analytic sizes, scored 1.0; C: "active topic" = 3, but the searches returned papers from 2016, 2022 and 2023 on this question, scored 2.5). Hand computation: 0.25·2.5 + 0.25·3.0 + 0.15·3.0 + 0.10·1.25 + 0.15·1.0 + 0.10·2.0 = 0.625 + 0.750 + 0.450 + 0.125 + 0.150 + 0.200 = 2.300. ERS = **2.30** (N 2.5, E 3.0, R 3.0, T 1.25, A 1.0, C 2.0). Re-scored on 2026-12-27 (was 2.35): C timeliness 2.5 to 2.0.5, E 3.0, R 3.0, T 1.25, A 1.0, C 2.5).
 
 | Criterion | Score | Justification |
 |---|---|---|
@@ -144,7 +146,7 @@ Both dates: 2026-12-26. Scored from scratch for this experiment against the rubr
 | R reproducibility | 3.0 | Pinned uv.lock, committed code, plan pushed before the first run (commit 7d37d572); one-command script; CIFAR-10 downloads from the standard source; 03:54:05 of summed run time; no clean-clone run and no third-party reproduction. |
 | T readiness | TRL 3 (T = 1.25) | TRL 3: laboratory experiment on a small CNN with analytic bit counts and no packed or sparse kernel; no application. |
 | A applicability | 1.0 | A narrow practical hint for compressing a small CIFAR-10 CNN to 1.6 to 3 bits per weight (ternary from scratch rather than magnitude pruning), with analytic sizes only and no hardware measurement, one network and one dataset, so it is a hint for a design, not a validated rule. |
-| C timeliness | 2.5 | Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023 on this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field. |
+| C timeliness | 2.0 | Pruning against quantization is an active comparison, but the searches returned papers from 2016, 2022 and 2023 on this specific question and none from 2024 or later, so the specific topic shows less recent activity than the field. Re-scored on 2026-12-27 from 2.5 to 2.0: the searches returned papers from 2016, 2022 and 2023 and none from 2024 or later, which this score first called less recent activity than the field; against the rubric anchor (3 = active topic) that is 2.0. |
 
 Search queries: "pruning versus quantization at equal memory budget small CNN CIFAR-10 sparse index overhead bits per weight comparison"; "ternary weight network versus iterative magnitude pruning same compressed size accuracy comparison".
 
@@ -152,18 +154,18 @@ Search queries: "pruning versus quantization at equal memory budget small CNN CI
 
 ### 5.1 ERS validation: WARN
 
-`tools/validate_ers.py` run on 2026-12-26: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
+`tools/validate_ers.py` run on 2026-12-27: recomputes the ERS, checks that each justification cites this experiment's own evidence, and compares the six sub-scores with the previous 5 experiments to detect carried-over scores.
 
 | Experiment | N | E | R | TRL | T | A | C | ERS (conclusion) |
 |---|---|---|---|---|---|---|---|---|
-| E000043 | 3.0 | 3.5 | 3.0 | 3 | 1.25 | 1.5 | 3.0 | 2.73 |
-| E000051 | 2.0 | 3.5 | 3.0 | 3 | 1.25 | 1.0 | 2.5 | 2.35 |
-| E000052 | 1.0 | 3.5 | 3.0 | 3 | 1.25 | 1.0 | 3.0 | 2.15 |
 | E000057 | 2.0 | 4.0 | 3.0 | 3 | 1.25 | 1.5 | 3.0 | 2.60 |
 | E000061 | 2.0 | 2.5 | 3.0 | 3 | 1.25 | 1.0 | 4.0 | 2.25 |
-| **E000083 (this)** | 2.5 | 3.0 | 3.0 | 3 | 1.25 | 1.0 | 2.5 | 2.35 |
+| E000074 | 2.0 | 3.0 | 3.0 | 3 | 1.25 | 1.5 | 2.5 | 2.30 |
+| E000078 | 2.5 | 2.5 | 3.0 | 3 | 1.25 | 1.5 | 3.0 | 2.35 |
+| E000082 | 2.5 | 2.0 | 3.0 | 3 | 1.25 | 2.0 | 3.0 | 2.30 |
+| **E000083 (this)** | 2.5 | 3.0 | 3.0 | 3 | 1.25 | 1.0 | 2.0 | 2.30 |
 
-- WARN: R: sentence identical to E000043: "no clean-clone run and no third-party reproduction...."  [+2 more previous experiments]
+- WARN: R: sentence identical to E000061: "no clean-clone run and no third-party reproduction...."  [+3 more previous experiments]
 
 <!-- END:ers-validation -->
 
